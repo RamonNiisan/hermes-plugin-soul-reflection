@@ -1,0 +1,15 @@
+name: soul-reflection
+version: 0.1.0
+description: Soul-style proactive reflection, intermittent reinforcement, curiosity queues, and observe-and-improve patch proposals for Hermes.
+provides_tools:
+  - soul_reflect
+  - soul_status
+  - soul_feedback
+  - soul_propose_improvement
+  - soul_ego_status
+  - soul_goal
+  - soul_next
+provides_hooks:
+  - post_llm_call
+  - pre_llm_call
+  - post_tool_call

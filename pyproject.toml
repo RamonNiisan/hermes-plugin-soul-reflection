@@ -1,0 +1,13 @@
+[project]
+name = "hermes-plugin-soul-reflection"
+version = "0.1.0"
+description = "A Hermes Agent plugin for proactive reflection, feedback loops, curiosity queues, and safe self-improvement proposals."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Ramon Gomes"}]
+keywords = ["hermes-agent", "plugin", "automation", "ai-agent"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
