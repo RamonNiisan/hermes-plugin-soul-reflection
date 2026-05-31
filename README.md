@@ -1,42 +1,60 @@
-# Soul Reflection
+# Hermes Plugin: Soul Reflection
 
-        A Hermes Agent plugin for proactive reflection, feedback loops, curiosity queues, and safe self-improvement proposals.
+A proactive reflection layer for Hermes Agent that tracks behavioral signals, feedback loops, goals, and improvement proposals.
 
-        ## What it is
+## Overview
 
-        This is a public, sanitized Hermes Agent plugin extracted from real local-agent workflows. It is intended as a portfolio-quality example of agent tooling: local-first state, explicit tool schemas, safe defaults, and no committed secrets or personal runtime data.
+This repository contains a Hermes Agent plugin designed for local-first agent workflows. It focuses on practical automation: explicit tool boundaries, inspectable state, deterministic behavior where possible, and small pieces that can be understood independently.
 
-        ## Installation
+## Features
 
-        Copy this directory into your Hermes plugins directory and restart Hermes:
+- Captures conversation and tool-use signals through Hermes hooks.
+- Maintains local reflection state for goals, feedback weights, curiosity queues, and improvement proposals.
+- Exposes explicit tools for status inspection, manual reflection, feedback, and next-action selection.
+- Keeps risky self-improvement in proposal mode: it can suggest edits without applying them automatically.
 
-        ```bash
-        cp -R . "$HERMES_HOME/plugins/soul-reflection"
-        ```
+## Tools
 
-        Or symlink it during development:
+- `soul_reflect`
+- `soul_status`
+- `soul_feedback`
+- `soul_propose_improvement`
+- `soul_ego_status`
+- `soul_goal`
+- `soul_next`
 
-        ```bash
-        ln -s "$(pwd)" "$HERMES_HOME/plugins/soul-reflection"
-        ```
+## Architecture
 
-## Privacy model
+- `__init__.py` registers Hermes tools, hooks, and slash commands.
+- `engine.py` contains the reflection loop and value-gating logic.
+- `state.py` handles local persistent state and cross-platform file locking.
+- `schemas.py` and `tools.py` define tool schemas and handlers.
+- `skills/soul-reflection/` contains the bundled operating skill.
 
-Reflection state is stored locally under the Hermes plugin state directory. The plugin is designed to avoid hardcoded personal identity and to propose improvements without applying risky changes automatically.
+## Configuration
 
-        ## Safety notes
+State is stored under the Hermes home/plugin state directory. Most behavior is driven by local state and tool input; no external service is required for the core plugin.
 
-        - No API keys, tokens, cookies, logs, browser profiles, or local memory databases are committed.
-        - Local paths are resolved from environment variables or the user's home directory.
-        - Generated state belongs in ignored runtime directories.
+## Installation
 
-        ## Development checks
+Clone the repository into your Hermes plugins directory or symlink it during development:
 
-        ```bash
-        python -m compileall .
-        python scripts/security_scan.py .
-        ```
+```bash
+git clone https://github.com/RamonNiisan/hermes-plugin-soul-reflection.git
+ln -s "$(pwd)/hermes-plugin-soul-reflection" "$HERMES_HOME/plugins/soul-reflection"
+```
 
-        ## License
+Restart Hermes after installing or changing plugins so the tool registry is rebuilt.
 
-        MIT
+## Development
+
+Run the basic validation checks before opening a pull request:
+
+```bash
+python -m compileall .
+python scripts/security_scan.py .
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
